@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "automated-report-generator"
+version = "1.0.0"
+description = "Clean messy CSV/Excel sales files and generate formatted Excel and PDF reports."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Sridhar Palani" }]
+dependencies = ["pandas>=2.0", "openpyxl>=3.1", "fpdf2>=2.7", "matplotlib>=3.7", "pyyaml>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.5"]
+
+[project.scripts]
+reporter = "reporter.cli:main"
+
+[tool.setuptools]
+packages = ["reporter"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["reporter"]
+omit = ["reporter/__main__.py"]
+
+[tool.ruff]
+line-length = 115
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

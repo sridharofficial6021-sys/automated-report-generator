@@ -1,0 +1,8 @@
+# Settings for the report generator. Command-line options override these.
+input_dir: data/input
+output_dir: output
+date_column: order_date
+amount_column: amount
+required_columns: [order_id, order_date, region, product, quantity, amount]
+report_title: Monthly Sales Report
+currency: INR
